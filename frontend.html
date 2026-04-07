@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://www.google.com/recaptcha/api.js?render=6LcM36osAAAAAAeEGl2o1-uhNr-0OPuVP82251ov"></script>
+</head>
+
+<body>
+    <form id="form">
+        <button type="submit">submit</button>
+    </form>
+
+    <script type="module">
+        const form = document.getElementById("form");
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault()
+
+            const token = await grecaptcha.execute("6LcM36osAAAAAAeEGl2o1-uhNr-0OPuVP82251ov", {
+                action: "test"
+            });
+
+            const res = await fetch("http://localhost:8020/verify", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ token })
+            });
+
+            const data = await res.json();
+
+            console.log(data)
+
+            console.log("TOKEN:", token );
+            alert("token in here, cek console");
+
+        })
+    </script>
+</body>
+
+</html>
